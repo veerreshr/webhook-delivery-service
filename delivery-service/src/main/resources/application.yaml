@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: deliveryservice
+
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5433/webhook_db
+    username: webhook_user
+    password: ${POSTGRES_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always
